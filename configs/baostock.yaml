@@ -1,0 +1,23 @@
+# Standalone BaoStock teaching example only. Active research uses research.yaml.
+data:
+  source: baostock
+  update_mode: incremental
+  end_date: null  # null表示每次运行到当天/数据源最新可用交易日
+  history_start_date: "2015-01-01"
+  research_start_date: "2016-01-01"
+  membership_frequency: "W-FRI"
+  initial_calendar_days: 800
+  frequency: d
+  adjustflag: "1"  # 后复权；适合稳定追加，不会每日整体重写缓存
+  universe: historical_zz500
+  raw_dir: data/raw/baostock_example
+  processed_file: data/processed/baostock_zz500_daily.parquet
+
+universe:
+  min_listed_days: 120
+  exclude_st: true
+  exclude_suspended: true
+  min_amount: 10000000
+  require_known_status: true
+  # 每周保存历史时点中证500成分；周内沿用最近一次已知名单。
+  require_index_membership: true

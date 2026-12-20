@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "warning": "仅用于流程演示，不能代表真实收益",
+  "seed": 42,
+  "symbols": 30,
+  "generator": "quant_lab.research.service.create_demo",
+  "factors": [
+    "range_position_20"
+  ],
+  "universe": "CSI800",
+  "research_start_date": "2016-01-01",
+  "end_date": "2024-12-18",
+  "factor_count": 1,
+  "portfolio": {
+    "total_return": -0.12286312694197155,
+    "annual_return": -0.0140303456232167,
+    "annual_volatility": 0.19668010348988837,
+    "sharpe": 0.026530467534777766,
+    "max_drawdown": -0.6147757994090721,
+    "calmar": -0.022821889925892968,
+    "turnover": 7.072527040127618
+  },
+  "composite": {
+    "mean_ic": 0.0007128994478581937,
+    "ic_std": 0.19171097330192702,
+    "icir": 0.026399553066048798,
+    "win_rate": 0.511139674378749
+  }
+}
