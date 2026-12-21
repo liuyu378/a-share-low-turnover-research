@@ -7,7 +7,7 @@ def test_research_report_and_attribution_links():
     assert not app.exception
     assert app.selectbox[0].value == "低换手率研究报告"
     assert any("?guide=LOWTURN_FUNDAMENTALS.md" in block.value for block in app.markdown)
-    assert sum(element.type in {"image", "imgs"} for element in app) == 4
+    assert sum(element.type in {"image", "imgs"} for element in app) == 8
     app.query_params["guide"] = "LOWTURN_FUNDAMENTALS.md"
     app.run()
     assert not app.exception

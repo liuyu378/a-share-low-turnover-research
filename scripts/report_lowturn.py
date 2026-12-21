@@ -265,7 +265,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--refresh", action="store_true", help="replace snapshot from local backtests"
     )
+    parser.add_argument("--extension-run", help="local 2026 account directory name")
+    parser.add_argument("--nested-run", help="local nested account directory name")
     args = parser.parse_args()
+    from lowturn_figures import extract_checks, render_checks
+
     tables = (
         extract()
         if args.refresh
@@ -276,8 +280,14 @@ if __name__ == "__main__":
     )
     validate(tables)
     if args.refresh:
+        if not args.nested_run or not args.extension_run:
+            parser.error("--refresh requires --nested-run and --extension-run")
+        tables.update(extract_checks(SRC, args.nested_run, args.extension_run))
         DATA.mkdir(parents=True, exist_ok=True)
         for key, frame in tables.items():
             frame.to_csv(DATA / f"{key}.csv", float_format="%.13g")
     render(tables)
-    print("Validated 192 months and rendered 4 figures.")
+    render_checks(DATA, canvas, save, TEAL, BLUE, GOLD)
+    print(
+        "Checked 192 development months, 131 rolling months and 11 extension months. Rendered 8 figures."
+    )

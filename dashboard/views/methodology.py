@@ -51,6 +51,7 @@ def render():
     docs = PROJECT_ROOT / "docs"
     entries = {
         "低换手率研究报告": docs / "lowturn/REPORT.md",
+        "复现指南": docs / "lowturn/REPRODUCE.md",
         "基本面归因": docs / "LOWTURN_FUNDAMENTALS.md",
         "项目首页说明": PROJECT_ROOT / "README.md",
         "框架说明": PROJECT_ROOT / "FRAMEWORK.md",
