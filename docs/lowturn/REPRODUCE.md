@@ -2,6 +2,8 @@
 
 [研究问题与结果](REPORT.md) · [项目首页](../../README.md) · [基本面指标定义](../LOWTURN_FUNDAMENTALS.md)
 
+按[首页说明](../../README.md#离线复核)运行 `python scripts/reproduce_turnover.py`，可核对原始因子统计及四组策略的选股与账户表现。
+
 ## 从公开快照核算
 
 在仓库根目录使用 Python 3.10 或更高版本，按首页安装 `.[plot]`。以下命令无需联网取数，绘图需要系统中文字体。
