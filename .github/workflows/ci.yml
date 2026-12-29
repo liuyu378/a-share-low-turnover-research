@@ -33,7 +33,9 @@ jobs:
         run: ruff check .
 
       - name: Verify published factor and portfolio results
-        run: python scripts/reproduce_turnover.py
+        run: |
+          python scripts/check_liquidity.py
+          python scripts/reproduce_turnover.py
 
       - name: Test
         run: python -m pytest --basetemp data/interim/pytest-ci

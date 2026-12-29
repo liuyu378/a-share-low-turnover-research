@@ -509,7 +509,7 @@ def extend_marks(market, ds):
     return pd.concat([market, tail], ignore_index=True).drop_duplicates(KEYS)
 
 
-def replay_worker(args):
+def replay_worker(args, *, mode="net", destination=None):
     names, stage = args
     scores = pd.read_parquet(OUT / "scores.parquet", columns=KEYS + names).assign(
         in_universe=True
@@ -523,6 +523,9 @@ def replay_worker(args):
         out / "events.csv",
         parse_dates=["record_date", "ex_date", "pay_date", "list_date"],
     )
+    if destination is not None:
+        out = destination
+        out.mkdir(parents=True, exist_ok=True)
     # Keep signal rows and daily bars for every stock that can enter/retain a slot.
     # Rank-only selection never needs a stock ranked below 30 on its first buy.
     ranks = scores.groupby("trade_date")[names].rank(ascending=False, method="min")
@@ -554,10 +557,10 @@ def replay_worker(args):
         market = extend_marks(market, ds)
     assert pd.DatetimeIndex(sorted(market.trade_date.unique())).equals(ds)
     for name in names:
-        if (out / (name + "_net") / "targets.csv").exists():
+        if (out / f"{name}_{mode}" / "targets.csv").exists():
             continue
         spec = cash.StrategySpec({name: 1.0}, top_n=20, exit_rank=30, max_weight=0.05)
-        cash.account(name, "net", scores, market, events, spec=spec, out=out)
+        cash.account(name, mode, scores, market, events, spec=spec, out=out)
 
 
 def run(stage):
